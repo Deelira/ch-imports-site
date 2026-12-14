@@ -7,38 +7,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--muted:#6b6b6b;--line:#e8e8e8;--soft:#f6f6f4}
+:root{--ink:#f5efe3;--muted:#bcae94;--line:#2e281c;--soft:#0a0908;--surface:#161410;--gold:#c9a24b;--gold-light:#e8cb84;--gold-ink:#1a1405;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.55}
+::selection{background:var(--gold);color:var(--gold-ink)}
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 70px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px}
-h1{font-family:Archivo,sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:-.01em}
-h2{font-family:Archivo,sans-serif;font-size:1.15rem;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#000;border:1px solid rgba(201,162,75,.55)}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:-.01em;color:var(--ink)}
+h2{font-family:Archivo,sans-serif;font-size:1.15rem;margin-bottom:14px;color:var(--gold-light)}
 p.sub{color:var(--muted);margin:6px 0 20px}
-label{font-weight:600;font-size:.9rem;display:block;margin:14px 0 6px}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-family:inherit;font-size:1rem}
-.btn{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:18px}
-.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line);width:auto;margin-top:0;padding:10px 18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
-.bell{position:relative;background:#fff;border:1px solid var(--line);border-radius:999px;width:46px;height:46px;font-size:1.15rem;cursor:pointer}
+label{font-weight:600;font-size:.9rem;display:block;margin:14px 0 6px;color:#e9e1cf}
+input,textarea{width:100%;border:1px solid var(--line);background:#0f0d0a;color:var(--ink);border-radius:12px;padding:13px 15px;font-family:inherit;font-size:1rem}
+input::placeholder,textarea::placeholder{color:#8d8069}
+input:focus,textarea:focus{outline:2px solid rgba(201,162,75,.55);outline-offset:1px}
+.btn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:14px 22px;font-weight:800;cursor:pointer;font-family:inherit;width:100%;margin-top:18px}
+.btn:hover{background:var(--gold-light)}
+.btn.light{background:transparent;color:var(--gold-light);border:1px solid rgba(201,162,75,.6);width:auto;margin-top:0;padding:10px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.bell{position:relative;background:#1c1913;border:1px solid var(--line);color:var(--gold-light);border-radius:999px;width:46px;height:46px;font-size:1.15rem;cursor:pointer}
 .badge{position:absolute;top:-4px;right:-4px;background:#d92d20;color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px}
 .hidden{display:none!important}
-.news{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.news{border:1px solid var(--line);background:#100e0b;border-radius:16px;padding:18px;margin-bottom:14px;color:#e9e1cf}
 .news .meta{color:var(--muted);font-size:.82rem}
-.new{background:var(--ink);color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px;text-transform:uppercase;letter-spacing:.08em}
+.new{background:var(--gold);color:var(--gold-ink);font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:8px;text-transform:uppercase;letter-spacing:.08em}
 .post{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.post img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:#eee}
-.post .cap{flex:1;font-size:.94rem}
-.del{background:none;border:0;color:#b00020;font-weight:700;cursor:pointer;font-family:inherit}
-.preview{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:14px;background:#eee}
-.err{color:#b00020;font-weight:600;margin-top:12px}
-.ok{color:#128c4a;font-weight:700;margin-top:12px}
+.post img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:#1c1913}
+.post .cap{flex:1;font-size:.94rem;color:#e9e1cf}
+.del{background:none;border:0;color:#ff9d8a;font-weight:700;cursor:pointer;font-family:inherit}
+.preview{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:14px;background:#1c1913}
+.err{color:#ff9d8a;font-weight:600;margin-top:12px}
+.ok{color:#5fd68a;font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="loginCard" class="card hidden">
-    <h1>CH IMPORT'S</h1>
+    <div class="brand"><img data-logo alt="Logomarca CH Import's"><h1>CH IMPORT'S</h1></div>
     <p class="sub">Painel do dono. Entre para postar novidades na vitrine da loja.</p>
     <label for="user">Usuário</label><input id="user" autocomplete="username">
     <label for="pass">Senha</label><input id="pass" type="password" autocomplete="current-password">
@@ -48,7 +54,7 @@ input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;paddin
 
   <div id="panel" class="hidden">
     <div class="top">
-      <div><h1>CH IMPORT'S</h1><p style="color:var(--muted)">Painel do dono</p></div>
+      <div class="brand"><img data-logo alt="Logomarca CH Import's"><div><h1>CH IMPORT'S</h1><p style="color:var(--muted)">Painel do dono</p></div></div>
       <div style="display:flex;gap:10px;align-items:center">
         <button class="bell" id="bell" aria-label="Novidades do painel">🔔<span class="badge hidden" id="badge"></span></button>
         <button class="btn light" id="logout">Sair</button>
@@ -79,9 +85,12 @@ input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;paddin
   </div>
 </div>
 
+<script src="assets/js/logo.js"></script>
 <script src="assets/js/novidades.js"></script>
 <script>
 const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-logo]").forEach(i=>i.src=window.CH_LOGO||"");
+if(window.CH_LOGO){const f=document.createElement("link");f.rel="icon";f.href=window.CH_LOGO;document.head.appendChild(f);}
 let photoData="";
 function isLogged(){return sessionStorage.getItem("ch-admin")==="1";}
 function show(){
