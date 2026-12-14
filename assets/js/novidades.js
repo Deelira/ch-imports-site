@@ -1,6 +1,13 @@
 // Central de notificações do painel — adicione novidades no topo da lista.
 window.NOVIDADES = [
   {
+    id: "2026-12-14-estetica-premium",
+    data: "14/12/2026",
+    titulo: "Página mais alinhada e profissional",
+    texto: "Centralizei os botões, alinhei os filtros da coleção e ajustei os tamanhos das peças para nada ficar cortado no celular.",
+    comoUsar: "É só abrir a página da loja no celular e conferir o visual novo."
+  },
+  {
     id: "fotos-reais-2026-12-14",
     data: "14/12/2026",
     titulo: "Sua coleção com fotos reais da loja",
