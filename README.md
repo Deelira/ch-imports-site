@@ -4,4 +4,4 @@ Página de exemplo de moda masculina em Conceição-PB, com coleção por catego
 
 - Página pública: `index.html`
 - Painel do dono: `admin.html` (endereço direto, sem link público)
-- Fotos de peças marcadas como ilustrativas; preços confirmados no WhatsApp.
+- Fotos reais dos produtos do Instagram da loja (@ch_imports8); preços confirmados no WhatsApp.

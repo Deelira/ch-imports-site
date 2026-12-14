@@ -1,6 +1,13 @@
 // Central de notificações do painel — adicione novidades no topo da lista.
 window.NOVIDADES = [
   {
+    id: "fotos-reais-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Sua coleção com fotos reais da loja",
+    texto: "A coleção da página agora mostra as fotos dos seus próprios produtos do Instagram: Mioche, Sallo, Lucky, Teaser, jeans, Crocs, perfume e bonés.",
+    comoUsar: "Abra a coleção e confira. Pra trocar ou acrescentar peça, é só postar na vitrine ou me chamar."
+  },
+  {
     id: "preto-dourado-2026-12-14",
     data: "14/12/2026",
     titulo: "Sua página de cara nova: preto e dourado",

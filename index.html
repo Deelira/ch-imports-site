@@ -122,7 +122,7 @@ footer .credit{color:#bcae94}
     <p class="lead">Qualidade, estilo e novidades toda semana. Veja as peças, monte sua sacola com o tamanho certo e peça direto no meu WhatsApp — sem garimpar o feed.</p>
     <div class="cta"><a class="btn" href="#colecao">Ver a coleção</a><a class="btn ghost" href="#vitrine">Novidades da loja</a></div>
   </div>
-  <div class="hero-img"><img id="heroImg" alt="Homem vestindo roupa casual elegante"></div>
+  <div class="hero-img"><img id="heroImg" alt="Interior real da CH Import's com araras de roupas"></div>
 </div></div>
 
 <div class="brands"><div class="wrap"><span>Mioche</span><span>Lucky</span><span>Teaser</span><span>Sallo</span><span>Importados</span></div></div>
@@ -141,7 +141,7 @@ footer .credit{color:#bcae94}
 </div></section>
 
 <section id="visite"><div class="wrap visit">
-  <img id="visitImg" alt="Interior de loja de roupas">
+  <img id="visitImg" alt="Interior real da CH Import's em Conceição-PB">
   <div>
     <p class="eyebrow">Visite a loja</p>
     <h2 style="margin:12px 0 14px">Passa aqui em Conceição-PB</h2>
@@ -171,14 +171,18 @@ footer .credit{color:#bcae94}
 <script>
 const WHATS = "5583996540791";
 const PRODUCTS = [
-  {id:1,name:"Camisa social branca",cat:"Camisas",img:"camisa-social-branca"},
-  {id:2,name:"Camisa de linho areia",cat:"Camisas",img:"camisa-linho-areia"},
-  {id:3,name:"Camiseta preta premium",cat:"Camisetas",img:"camiseta-preta"},
-  {id:4,name:"Polo marinho",cat:"Camisetas",img:"polo-marinho"},
-  {id:5,name:"Calça chino areia",cat:"Calças",img:"calca-chino-areia"},
-  {id:6,name:"Calça jeans azul",cat:"Calças",img:"calca-jeans-azul"},
-  {id:7,name:"Bermuda de sarja",cat:"Bermudas",img:"bermuda-sarja"},
-  {id:8,name:"Blazer preto importado",cat:"Importados",img:"blazer-preto"}
+  {id:1,name:"Camisetas Mioche",cat:"Camisetas",img:"real-mioche"},
+  {id:2,name:"Polo Sallo preta",cat:"Camisas",img:"real-sallo"},
+  {id:3,name:"Camiseta Lucky branca",cat:"Camisetas",img:"real-lucky"},
+  {id:4,name:"Calças jeans",cat:"Calças",img:"real-jeans"},
+  {id:5,name:"Polo Teaser",cat:"Camisas",img:"real-teaser-polo"},
+  {id:6,name:"Camiseta oversized Viotto",cat:"Camisetas",img:"real-oversized"},
+  {id:7,name:"Bermuda jeans",cat:"Bermudas",img:"real-bermuda"},
+  {id:8,name:"Polos coloridas",cat:"Camisas",img:"real-polos"},
+  {id:9,name:"Camiseta Teaser estampada",cat:"Camisetas",img:"real-teaser-angel"},
+  {id:10,name:"Chinelo Crocs",cat:"Importados",img:"real-crocs",sizes:["37/38","39/40","41/42","43/44"]},
+  {id:11,name:"Perfume Club de Nuit",cat:"Importados",img:"real-perfume",sizes:["Único"]},
+  {id:12,name:"Bonés",cat:"Importados",img:"real-bone",sizes:["Único"]}
 ];
 const CATS = ["Tudo","Camisas","Camisetas","Calças","Bermudas","Importados"];
 const SIZES = ["P","M","G","GG"];
@@ -197,18 +201,18 @@ function renderFilters(){
 function renderGrid(){
   const list = PRODUCTS.filter(p=>filter==="Tudo"||p.cat===filter);
   $("#grid").innerHTML = list.map(p=>{
-    const size = chosen[p.id] || "M";
-    return '<article class="card"><div class="ph"><img loading="lazy" src="'+imgUrl(p.img)+'" alt="'+p.name+'"><span class="tag">Foto ilustrativa</span></div>'+
+    const sizes = p.sizes || SIZES; const size = chosen[p.id] || sizes[Math.min(1,sizes.length-1)];
+    return '<article class="card"><div class="ph"><img loading="lazy" src="'+imgUrl(p.img)+'" alt="'+p.name+'"><span class="tag">Foto real da loja</span></div>'+
     '<div class="info"><h3>'+p.name+'</h3><p class="cat">'+p.cat+' · preço no WhatsApp</p>'+
-    '<div class="sizes">'+SIZES.map(s=>'<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===size?"on":"")+'">'+s+"</button>").join("")+"</div>"+
+    '<div class="sizes">'+sizes.map(s=>'<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===size?"on":"")+'">'+s+"</button>").join("")+"</div>"+
     '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button></div></article>';
   }).join("");
   document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{chosen[b.dataset.p]=b.dataset.s;renderGrid();});
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
     const p = PRODUCTS.find(x=>x.id==b.dataset.add);
-    bag.push({name:p.name,size:chosen[p.id]||"M"});
+    bag.push({name:p.name,size:chosen[p.id]||(p.sizes?p.sizes[Math.min(1,p.sizes.length-1)]:"M")});
     localStorage.setItem("ch-bag",JSON.stringify(bag));
-    renderBag(); toast(p.name+" ("+(chosen[p.id]||"M")+") na sacola");
+    renderBag(); toast(p.name+" na sacola");
   });
 }
 function renderBag(){
@@ -233,13 +237,15 @@ $("#sendOrder").onclick=()=>{
 
 /* Vitrine viva */
 const SEED = [
-  {id:"seed1",img:imgUrl("amb-araras"),cap:"Novidades chegando na loja. Passa aqui pra conferir de perto ou chama no WhatsApp. (foto ilustrativa)",likes:0,comments:[]},
-  {id:"seed2",img:imgUrl("hero"),cap:"Look da semana montado pra você sair pronto. Qual tamanho é o seu? (foto ilustrativa)",likes:0,comments:[]},
-  {id:"seed3",img:imgUrl("amb-vitrine"),cap:"Loja de cara nova te esperando em Conceição-PB. Vem conhecer! (foto ilustrativa)",likes:0,comments:[]}
+  {id:"seed-real1",img:imgUrl("real-mioche"),cap:"Camisetas Mioche na loja. Chama no WhatsApp e garante a sua no seu tamanho.",likes:0,comments:[]},
+  {id:"seed-real2",img:imgUrl("real-crocs"),cap:"Chinelo Crocs chegou por aqui. Conforto pra todo dia — me chama e confere sua numeração.",likes:0,comments:[]},
+  {id:"seed-real3",img:imgUrl("real-jeans"),cap:"Calças jeans novas na arara, vários tons. Passa aqui em Conceição-PB ou pede pelo WhatsApp.",likes:0,comments:[]}
 ];
 function loadPosts(){
   const saved = JSON.parse(localStorage.getItem("ch-posts") || "null");
-  return saved && saved.length ? saved : SEED;
+  if(!saved || !saved.length) return SEED;
+  const onlyOldSeeds = saved.every(p=>["seed1","seed2","seed3"].includes(p.id));
+  return onlyOldSeeds ? SEED : saved;
 }
 function savePosts(p){localStorage.setItem("ch-posts",JSON.stringify(p));}
 let posts = loadPosts();
