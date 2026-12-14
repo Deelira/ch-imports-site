@@ -62,6 +62,8 @@ h2{font-family:Archivo,sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight
 .sizes button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:800}
 .add{width:100%;background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;font-family:inherit}
 .add:hover{background:var(--gold-light)}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.card .preco{color:var(--gold-light);font-weight:800}
 .vitrine{background:var(--soft);border-block:1px solid var(--line)}
 .feed{max-width:560px;margin:0 auto;max-height:760px;overflow-y:auto;overscroll-behavior:auto;touch-action:pan-y;padding-right:4px}
 .post{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:22px}
@@ -202,23 +204,57 @@ const $ = s => document.querySelector(s);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
 function imgUrl(key){return (window.CH&&window.CH.fotos&&window.CH.fotos[key])||"";}
 
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const precoFmt=v=>{if(!v)return"";v=String(v).trim();return /^r\$/i.test(v)?v:"R$ "+v;};
+function adminPieces(){try{const p=JSON.parse(localStorage.getItem("ch-pecas-v1"));return Array.isArray(p)?p:null;}catch(e){return null;}}
+function removedPieces(){try{return JSON.parse(localStorage.getItem("ch-pecas-removidas-v1"))||[];}catch(e){return[];}}
+/* Peças do painel (mesmo aparelho/navegador) entram na coleção:
+   ativa aparece, esgotada aparece marcada, oculta some. */
+function publicProducts(){
+  const admin=adminPieces(), removed=removedPieces(), list=[], adminNames={};
+  if(admin)admin.forEach(p=>{
+    adminNames[norm(p.nome)]=1;
+    if(p.status==="oculto")return;
+    const base=PRODUCTS.find(b=>norm(b.name)===norm(p.nome));
+    list.push({uid:"adm-"+p.id,name:p.nome,cat:p.cat||(base?base.cat:"Novidades"),
+      imgSrc:p.foto||(base?imgUrl(base.img):""),tag:p.foto?"Foto da loja":"Foto real da loja",
+      desc:p.desc||"",price:precoFmt(p.preco),
+      esgotado:p.status==="esgotado"||Number(p.estoque||0)<=0,
+      sizes:(p.tamanhos&&p.tamanhos.length)?p.tamanhos:((base&&base.sizes)||SIZES)});
+  });
+  PRODUCTS.forEach(b=>{
+    if(adminNames[norm(b.name)]||removed.includes(norm(b.name)))return;
+    list.push({uid:"base-"+b.id,name:b.name,cat:b.cat,imgSrc:imgUrl(b.img),tag:"Foto real da loja",
+      desc:"",price:"",esgotado:false,sizes:b.sizes||SIZES});
+  });
+  return list;
+}
+function allCats(){
+  const cats=CATS.slice();
+  publicProducts().forEach(p=>{if(!cats.includes(p.cat))cats.push(p.cat);});
+  return cats;
+}
 function renderFilters(){
-  $("#filters").innerHTML = CATS.map(c=>'<button class="chip'+(c===filter?" on":"")+'" data-cat="'+c+'">'+c+"</button>").join("");
+  $("#filters").innerHTML = allCats().map(c=>'<button class="chip'+(c===filter?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+"</button>").join("");
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.cat;renderFilters();renderGrid();});
 }
 function renderGrid(){
-  const list = PRODUCTS.filter(p=>filter==="Tudo"||p.cat===filter);
+  const list = publicProducts().filter(p=>filter==="Tudo"||p.cat===filter);
+  if(!list.length){$("#grid").innerHTML='<p class="empty">Nenhuma peça nesta categoria no momento. Chama no WhatsApp que eu te mostro as novidades!</p>';return;}
   $("#grid").innerHTML = list.map(p=>{
-    const sizes = p.sizes || SIZES; const size = chosen[p.id] || sizes[Math.min(1,sizes.length-1)];
-    return '<article class="card"><div class="ph"><img loading="lazy" src="'+imgUrl(p.img)+'" alt="'+p.name+'"><span class="tag">Foto real da loja</span></div>'+
-    '<div class="info"><h3>'+p.name+'</h3><p class="cat">'+p.cat+' · preço no WhatsApp</p>'+
-    '<div class="sizes">'+sizes.map(s=>'<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===size?"on":"")+'">'+s+"</button>").join("")+"</div>"+
-    '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button></div></article>';
+    const sizes = p.sizes; const size = chosen[p.uid] || sizes[Math.min(1,sizes.length-1)];
+    return '<article class="card"><div class="ph"><img loading="lazy" src="'+esc(p.imgSrc)+'" alt="'+esc(p.name)+'"><span class="tag">'+(p.esgotado?"Esgotado":p.tag)+'</span></div>'+
+    '<div class="info"><h3>'+esc(p.name)+'</h3><p class="cat">'+esc(p.cat)+(p.price?' · <span class="preco">'+esc(p.price)+'</span>':" · preço no WhatsApp")+"</p>"+
+    (p.desc?'<p class="cat">'+esc(p.desc)+"</p>":"")+
+    '<div class="sizes">'+sizes.map(s=>'<button data-p="'+esc(p.uid)+'" data-s="'+esc(s)+'" class="'+(s===size?"on":"")+'">'+esc(s)+"</button>").join("")+"</div>"+
+    '<button class="add" data-add="'+esc(p.uid)+'"'+(p.esgotado?" disabled":"")+">"+(p.esgotado?"Esgotado":"Adicionar à sacola")+"</button></div></article>";
   }).join("");
   document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{chosen[b.dataset.p]=b.dataset.s;renderGrid();});
   document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
-    const p = PRODUCTS.find(x=>x.id==b.dataset.add);
-    bag.push({name:p.name,size:chosen[p.id]||(p.sizes?p.sizes[Math.min(1,p.sizes.length-1)]:"M")});
+    const p = publicProducts().find(x=>x.uid===b.dataset.add);
+    if(!p||p.esgotado)return;
+    bag.push({name:p.name,size:chosen[p.uid]||p.sizes[Math.min(1,p.sizes.length-1)],price:p.price});
     localStorage.setItem("ch-bag",JSON.stringify(bag));
     renderBag(); toast(p.name+" na sacola");
   });
@@ -226,7 +262,7 @@ function renderGrid(){
 function renderBag(){
   $("#bagCount").textContent = bag.length;
   $("#bagItems").innerHTML = bag.length ? bag.map((i,idx)=>
-    '<div class="item"><div><strong>'+i.name+'</strong><small>Tamanho '+i.size+'</small></div>'+
+    '<div class="item"><div><strong>'+esc(i.name)+'</strong><small>Tamanho '+esc(i.size)+(i.price?" · "+esc(i.price):"")+'</small></div>'+
     '<button class="remove" data-rm="'+idx+'">Remover</button></div>').join("")
     : '<p class="empty">Sua sacola está vazia. Escolha uma peça na coleção.</p>';
   document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{
@@ -238,7 +274,7 @@ $("#closeBag").onclick=()=>$("#drawer").classList.remove("open");
 $("#drawer").addEventListener("click",e=>{if(e.target.id==="drawer")e.target.classList.remove("open");});
 $("#sendOrder").onclick=()=>{
   if(!bag.length){toast("Adicione uma peça primeiro");return;}
-  const lines = bag.map(i=>"• "+i.name+" — tamanho "+i.size).join("\n");
+  const lines = bag.map(i=>"• "+i.name+" — tamanho "+i.size+(i.price?" — "+i.price:"")).join("\n");
   const msg = "Oi! Vim pela página da CH Import's e quero pedir:\n"+lines+"\nPode me passar preço e disponibilidade?";
   window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank");
 };

@@ -1,6 +1,13 @@
 // Central de notificações do painel — adicione novidades no topo da lista.
 window.NOVIDADES = [
   {
+    id: "dashboard-estoque-2026-12-14",
+    data: "14/12/2026",
+    titulo: "Seu painel agora controla peças e estoque",
+    texto: "No topo do painel você vê o resumo da loja: peças cadastradas, ativas, estoque total, alertas de estoque baixo ou esgotado e postagens da vitrine. Dá pra cadastrar peça nova com foto, tamanhos, estoque e preço (se quiser), buscar, filtrar por categoria e ajustar o estoque nos botões − e +.",
+    comoUsar: "Abra o painel e confira o Resumo da loja. As peças da coleção já vêm cadastradas com estoque de exemplo pra você ajustar; o preço fica em branco até você preencher. Peça ativa aparece na coleção neste aparelho, esgotada aparece marcada e oculta some da página."
+  },
+  {
     id: "2026-12-14-estetica-premium",
     data: "14/12/2026",
     titulo: "Página mais alinhada e profissional",
