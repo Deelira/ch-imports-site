@@ -1,5 +1,6 @@
 // Central de notificações do painel — adicione novidades no topo da lista.
 window.NOVIDADES = [
+  {"id": "loja-completa-15-12-2026", "data": "15/12/2026", "titulo": "Loja completa: cupom, favoritos e sacola que se recupera", "texto": "A página da CH Import's ganhou os recursos das grandes lojas virtuais, sem mensalidade: cupom de primeira compra CH10 (10% de desconto, aplicado na sacola e já escrito na mensagem do WhatsApp), \"complete o look\" com sugestões dentro da sacola, sacola salva no aparelho da cliente com botão pra continuar ou lembrar no WhatsApp, busca rápida de peças, filtro por tamanho, favoritos com coração, ordenação e selos de troca fácil e entrega.", "comoUsar": "Na coleção da página, teste a busca, o coração de favoritos e a ordenação. Monte a sacola e aplique o cupom CH10. Pra trocar o código, o desconto ou os textos de troca e entrega, abra aqui o painel em \"Cupom, troca e entrega\" e salve."},
   {
     id: "dashboard-estoque-2026-12-14",
     data: "14/12/2026",
